@@ -1,16 +1,23 @@
 <!-- START ./RecordDriver/DefaultRecord/core.phtml -->
 <?php
 $config = $this->config()->get('LOTS');
-$showSummaryLength = $config->Record->showSummaryLength;
-if (!is_numeric($showSummaryLength) && $showSummaryLength<100) {
+// Number of characters of the summary to show, at least 100. A missing or too small value gives 300.
+$showSummaryLength = (int)($config->Record->showSummaryLength ?? 300);
+if ($showSummaryLength < 100) {
     $showSummaryLength = 300;
 }
 $showSummary = $config->Record->showSummary;
 if (!isset($showSummary)) {
     $showSummary = true;
 }
+// The "Full description" link needs the Description tab, so it is only shown when that tab is active
+// for the record (RecordTabs.ini). $recordTabs is passed from record/view.phtml.
 $showSummaryLink = $config->Record->showSummaryLink;
 if (!isset($showSummaryLink)) {
+    $showSummaryLink = false;
+}
+$lotsRecordTabs = $recordTabs ?? [];
+if ($showSummaryLink && !isset($lotsRecordTabs['Description'])) {
     $showSummaryLink = false;
 }
 
