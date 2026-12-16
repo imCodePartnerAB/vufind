@@ -150,6 +150,46 @@ $bodytag = str_replace('<body id="startPage">', $bodytxt, $header);
 $bodytag = str_replace('<!-- TITLE-TAG -->', '<title>'.$title.'</title>', $bodytag);
 echo $bodytag;
 
+// WordPress pageStart does not load VuFind's own JS, and WP's jQuery runs jQuery.noConflict(), so "$" is undefined.
+// With loadVufindScripts = true in LOTS.ini [Layout] we restore "$" and load the same scripts as the imCMS sites.
+// Skipped when pageStart already contains common.js (imCMS sites), so nothing is loaded twice.
+$lotsLoadVufindScripts = (bool)($lotsLayoutCfg->loadVufindScripts ?? false)
+    && stripos($header, 'themes/lots/js/common.js') === false;
+if ($lotsLoadVufindScripts) {
+    $lotsJsBase = $this->url('home') . 'themes/lots/js/';
+    $lotsJsFiles = [
+        'vendor/validator.min.js',
+        'lib/form-attr-polyfill.js',
+        'lib/autocomplete.js',
+        'common.js',
+        'lightbox.js',
+        'vendor/hunt.min.js',
+        'check_save_statuses.js',
+        'truncate.js',
+        'facets.js',
+        'vendor/bootstrap-slider.min.js',
+        'requests.js',
+    ];
+    if ($this->auth()->getManager()->ajaxEnabled()) {
+        $lotsJsFiles[] = 'account_ajax.js';
+    }
+    $lotsJsFiles[] = 'record.js';
+    $lotsJsFiles[] = 'combined-search.js';
+
+    echo '<script>if (typeof window.jQuery !== "undefined" && typeof window.$ === "undefined") { window.$ = window.jQuery; }</script>' . "\n";
+    echo '<script>var userIsLoggedIn = ' . ($this->auth()->isLoggedIn() ? 'true' : 'false') . ';</script>' . "\n";
+    foreach ($lotsJsFiles as $lotsJsFile) {
+        echo '<script src="' . $this->escapeHtmlAttr($lotsJsBase . $lotsJsFile) . '"></script>' . "\n";
+    }
+    $lotsRoot = rtrim($this->url('home'), '/');
+    echo "<script>\n"
+        . "VuFind.path = '" . $lotsRoot . "';\n"
+        . "VuFind.defaultSearchBackend = '" . DEFAULT_SEARCH_BACKEND . "';\n"
+        . 'VuFind.addTranslations(' . $this->render('js-translations.phtml') . ");\n"
+        . 'VuFind.addIcons(' . $this->render('js-icons.phtml') . ");\n"
+        . "</script>\n";
+}
+
 ?>
 
 
