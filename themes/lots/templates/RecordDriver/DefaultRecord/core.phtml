@@ -161,14 +161,14 @@ $this->metadata()->generateMetatags($this->driver);
       <?php if ("" != $current['value']): ?>
             <?php if ("" != $current['value'] && $showAllCorefields): ?>
                 <tr>
-                    <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']])?></th>
+                    <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']] ?? '')?></th>
                     <td><?=$current['value']?></td>
                 </tr>
             <?php else: ?>
               <?php $showCorefield = in_array($current['label'], $showCorefields); ?>
               <?php if ("" != $current['value'] && $showCorefield): ?>
                   <tr>
-                      <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']])?></th>
+                      <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']] ?? '')?></th>
                       <td><?=$current['value']?></td>
                   </tr>
               <?php endif; ?>
