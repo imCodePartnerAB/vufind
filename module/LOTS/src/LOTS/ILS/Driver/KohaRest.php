@@ -974,7 +974,6 @@ class KohaRest extends \VuFind\ILS\Driver\KohaRest
                         );
                     }
                     curl_multi_remove_handle($multi, $handle);
-                    curl_close($handle);
                 }
             }
 
