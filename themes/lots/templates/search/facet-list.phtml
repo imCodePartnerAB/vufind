@@ -54,6 +54,7 @@
 
 <?php 
 parse_str($_SERVER['QUERY_STRING'],$my_arr);
+$newQuery = '';
 foreach($my_arr as $key=>$value){
   $pos = strpos($key, "facet");
   if ($pos === false)
