@@ -281,7 +281,7 @@ class MyResearchController extends \VuFind\Controller\MyResearchController imple
      */
     public function userloginAction()
     {
-        if ($this->getAuthManager()->isLoggedIn()) {
+        if ($this->getAuthManager()->getUserObject()) {
             return $this->inLightbox()
                 ? $this->getRefreshResponse()
                 : $this->redirect()->toRoute('home');
@@ -292,7 +292,7 @@ class MyResearchController extends \VuFind\Controller\MyResearchController imple
                 $this->setFollowupUrlToReferer();
             }
         }
-        if ($si = $this->getSessionInitiator()) {
+        if ($si = $this->getAuthManager()->getSessionInitiator()) {
             return $this->redirect()->toUrl($si);
         }
         return $this->forwardTo('MyResearch', 'Login');
