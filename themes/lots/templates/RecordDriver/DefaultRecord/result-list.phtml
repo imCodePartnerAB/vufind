@@ -190,8 +190,8 @@ $max_branches = $config->Record->maxBranches ?? 100; // Maximum number of branch
 $lots_use_home_library_default = $config->Record->useHomeLibraryAsDefaultBranch ?? false;
 $lots_home_library = null;
 if ($lots_use_home_library_default) {
-    $lots_user = $this->auth()->isLoggedIn();
-    $lots_home_library = $lots_user ? ($lots_user->home_library ?? null) : null;
+    $lots_user = $this->auth()->getUserObject();
+    $lots_home_library = $lots_user ? $lots_user->getHomeLibrary() : null;
 }
 
 // Get base URL using VuFind's serverUrl method or config, fallback to relative path
