@@ -78,7 +78,7 @@ function shouldHideField($fieldName, $fieldsToHideArray) {
                 if ($http_data['library_id'] == $library->library_id && !shouldHideField('branchcode', $fieldsToHideArray)) : ?>
                     <tr>
                         <th><?= $this->transEsc('suggest_branchcode') ?></th>
-                        <td><?= $library->name; ?> (<?= $http_data['library_id']; ?>)</td>
+                        <td><?= $library->name; ?></td>
                     </tr>
                 <?php endif;
             endforeach; ?>
