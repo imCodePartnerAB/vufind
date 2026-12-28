@@ -22,7 +22,7 @@ if (!isset($showSummaryLink)) {
 
 $showAllCorefields = $config->Record->showAllCorefields;
 $showCorefields = $config->Record->showCorefields;
-if ($showCorefields instanceof Laminas\Config\Config) {
+if ($showCorefields instanceof VuFind\Config\Config) {
     $showCorefields = $showCorefields->toArray();
 }
 if (!isset($showCorefields)) {
@@ -30,7 +30,7 @@ if (!isset($showCorefields)) {
 }
 
 $showCorefieldPrefixes = $config->Record->showCorefieldPrefixes;
-if ($showCorefieldPrefixes instanceof Laminas\Config\Config) {
+if ($showCorefieldPrefixes instanceof VuFind\Config\Config) {
     $showCorefieldPrefixes = $showCorefieldPrefixes->toArray();
 }
 if (!isset($showCorefieldPrefixes)) {
@@ -154,14 +154,14 @@ $this->metadata()->generateMetatags($this->driver);
       <?php if ("" != $current['value']): ?>
             <?php if ("" != $current['value'] && $showAllCorefields): ?>
                 <tr>
-                    <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']])?></th>
+                    <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']] ?? '')?></th>
                     <td><?=$current['value']?></td>
                 </tr>
             <?php else: ?>
               <?php $showCorefield = in_array($current['label'], $showCorefields); ?>
               <?php if ("" != $current['value'] && $showCorefield): ?>
                   <tr>
-                      <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']])?></th>
+                      <th scope="row"><?=$this->transEsc($showCorefieldPrefixes[$current['label']] ?? '')?></th>
                       <td><?=$current['value']?></td>
                   </tr>
               <?php endif; ?>
